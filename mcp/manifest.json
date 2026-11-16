@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "remotify-mcp",
   "display_name": "Remotify",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "description": "Run shell commands on remote computers with optional per-command approval, using only curl and bash.",
   "author": {
     "name": "Online Solution",

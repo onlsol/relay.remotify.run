@@ -188,9 +188,10 @@ function listener_seen_seconds_ago(string $key): ?int {
 // (hot slot consumed via read_queue), 'idle' once the result for it has been
 // pushed back. Single-file state instead of two mtimes because filemtime is
 // integer-second resolution and a fast-cycling consume->result->consume can
-// collapse within the same second. Lets /status answer "is there a cmd
-// currently being executed on the remote?" without depending on listener
-// heartbeat, which goes silent the whole time the listener is busy running.
+// collapse within the same second. Lets /status answer "has the remote picked
+// up a cmd that has no result yet?" (running, or awaiting operator approval
+// in supervised mode) without depending on listener heartbeat, which goes
+// silent the whole time the listener is busy.
 function mark_cmd_consumed(string $key): void {
     @file_put_contents(session_dir($key) . '/_phase', 'in_flight');
 }
@@ -200,10 +201,10 @@ function mark_result_received(string $key): void {
 }
 
 // True when a cmd has been picked up by the listener and no subsequent
-// result has been pushed back. This is the "still running on the remote"
-// state the MCP needs to keep waiting through long-running operations
-// (mongodump, big-tarball uploads, slow restarts) instead of giving up
-// because the listener heartbeat went stale.
+// result has been pushed back (running, or awaiting operator approval in
+// supervised mode). This is the state the MCP needs to keep waiting through
+// long-running operations (mongodump, big-tarball uploads, slow restarts)
+// instead of giving up because the listener heartbeat went stale.
 function cmd_in_flight(string $key): bool {
     $dir = session_dir($key);
     // A queued-but-unconsumed cmd is a different state ("waiting for pickup").
