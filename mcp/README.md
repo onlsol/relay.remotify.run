@@ -1,5 +1,7 @@
 # remotify-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-onlsol-relay-remotify-run-f2e535ed/badge.svg)](https://www.tensorblock.co/mcp/servers/github-onlsol-relay-remotify-run-f2e535ed)
+
 MCP server that lets Claude Code and any other MCP-compatible host run shell
 commands on a remote computer without SSH. It runs on your machine as a stdio
 server and reaches the remote through an HTTP relay.
